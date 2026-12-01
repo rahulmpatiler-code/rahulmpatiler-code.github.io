@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul M. Patil | Operations & Inventory Management Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        slate: {
+                            850: '#172033',
+                            950: '#0b1120',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- Toast Notification for Copy / Actions -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 font-medium text-sm border border-slate-700 dark:border-slate-200">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 dark:text-emerald-600"></i>
+            <span id="toast-message">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 flex items-center justify-center text-white font-display font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+                        RP
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white block leading-none">Rahul M. Patil</span>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Operations & Supply Chain</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Overview</a>
+                    <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Experience</a>
+                    <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Key Projects</a>
+                    <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Competencies</a>
+                    <a href="#education" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Education</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2.5">
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                        <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+                    </button>
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium shadow-sm transition-all">
+                        <span>Get in Touch</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                    <!-- Mobile Menu Trigger -->
+                    <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-2">
+            <a href="#about" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Overview</a>
+            <a href="#experience" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experience</a>
+            <a href="#projects" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Key Projects</a>
+            <a href="#skills" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Competencies</a>
+            <a href="#education" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Education & Certs</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-brand-600 dark:text-brand-400">Contact Me</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="about" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+            <!-- Subtle Background Decoration -->
+            <div class="absolute inset-0 -z-10 overflow-hidden">
+                <div class="absolute -top-24 right-0 w-96 h-96 rounded-full bg-brand-500/10 blur-3xl"></div>
+                <div class="absolute top-40 -left-24 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl"></div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Left Column: Intro & Summary -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 border border-brand-200/70 dark:border-brand-700/50 text-brand-700 dark:text-brand-300 text-xs font-semibold tracking-wide uppercase">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Senior Officer at Kokuyo Camlin Ltd. • MBA Candidate
+                        </div>
+
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                            Optimizing Plant Operations, <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-600 dark:from-brand-400 dark:to-indigo-400">Inventory Control</span> & Process Efficiency.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                            Operations and inventory management professional with <strong>6+ years of hands-on experience</strong> across manufacturing, production engineering, stock reconciliation, kit packaging operations, and SAP Materials Management (SAP MM). Currently pursuing an MBA in <em>Operations Management & Data Science</em>.
+                        </p>
+
+                        <!-- Quick Meta Info -->
+                        <div class="flex flex-wrap items-center gap-y-2 gap-x-6 text-sm text-slate-600 dark:text-slate-400 pt-1">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                                <span>Palghar, Maharashtra, India</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="database" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                                <span>SAP MM & SAP PP Certified</span>
+                            </div>
+                        </div>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                            <a href="https://linkedin.com/in/rahul-m-patil-690197226" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-lg shadow-brand-600/20 transition-all">
+                                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                <span>Connect on LinkedIn</span>
+                            </a>
+                            <button onclick="copyToClipboard('rahulmpatil.er@gmail.com', 'Email address copied!')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-200 dark:border-slate-700 shadow-sm transition-all">
+                                <i data-lucide="mail" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                                <span>rahulmpatil.er@gmail.com</span>
+                            </button>
+                            <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium text-sm transition-all" title="Print or Save as PDF">
+                                <i data-lucide="printer" class="w-4 h-4"></i>
+                                <span class="hidden sm:inline">Print Profile</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Portrait Card -->
+                    <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                        <div class="relative w-full max-w-sm">
+                            <!-- Decorative frame behind image -->
+                            <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-brand-600/20 via-indigo-500/20 to-emerald-500/20 blur-lg"></div>
+                            
+                            <div class="relative rounded-3xl overflow-hidden bg-slate-900 border-2 border-white/80 dark:border-slate-700/80 shadow-2xl">
+                                <!-- Note: When hosting on GitHub Pages, place your photo as 'profile.jpg' in the same folder -->
+                                <img 
+                                    src="181109.jpg" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x720/1e293b/ffffff?text=Rahul+M.+Patil';" 
+                                    alt="Rahul M. Patil - Operations & Inventory Management Professional" 
+                                    class="w-full h-[420px] sm:h-[450px] object-cover object-top"
+                                >
+                                <!-- Overlay Info Card -->
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-950/85 to-transparent p-6 pt-16 text-white">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h2 class="font-display font-bold text-xl">Rahul M. Patil</h2>
+                                            <p class="text-xs text-slate-300 mt-0.5">B.E. Mechanical • MBA (Ops & Data Science)</p>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-md text-xs font-semibold border border-white/20">
+                                            6+ Yrs Exp
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Key Impact Metrics Strip -->
+                <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-3">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        </div>
+                        <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">+50%</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Plant Capacity Scaled (400K to 600K pcs/mo)</div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                        </div>
+                        <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">6+ Years</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Manufacturing, QA & Supply Chain</div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+                            <i data-lucide="package-check" class="w-5 h-5"></i>
+                        </div>
+                        <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">ABC Audit</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Zero-Miss Stock Control & Reconciliation</div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">SAP MM/PP</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">ERP Material & Jobwork Cost Control</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Experience Section -->
+        <section id="experience" class="py-16 sm:py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Career Trajectory</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Professional Experience</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base">Progressive leadership across quality assurance, production engineering, and end-to-end plant inventory operations.</p>
+                </div>
+
+                <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 sm:ml-6 space-y-10">
+                    
+                    <!-- Role 1: Kokuyo Camlin -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-600 ring-4 ring-white dark:ring-slate-950"></span>
+                        <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-brand-300 dark:hover:border-brand-700 transition-colors">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <div class="inline-flex items-center gap-2">
+                                        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Senior Officer</h3>
+                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Current</span>
+                                    </div>
+                                    <p class="text-brand-600 dark:text-brand-400 font-semibold text-base mt-0.5">Kokuyo Camlin Ltd. <span class="text-slate-400 font-normal">• Palghar, Maharashtra</span></p>
+                                </div>
+                                <div class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 self-start">
+                                    Sep 2025 – Present
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-1"></i>
+                                    <span>Manage end-to-end kit packaging activity operations ensuring smooth execution, timely cross-functional coordination, and efficient plant workflow.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-1"></i>
+                                    <span>Spearhead inventory control, stock tracking, record accuracy, regular cycle checks, and comprehensive stock audit activities.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-1"></i>
+                                    <span>Administer jobwork processes, including tracking and recalculating job charges to ensure accurate product costing and cost control.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-1"></i>
+                                    <span>Leverage <strong>SAP Materials Management (SAP MM)</strong> and operational records to streamline material flow and inventory governance.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 2: APS Industries -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+                        <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-brand-300 dark:hover:border-brand-700 transition-colors">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Production Engineer</h3>
+                                    <p class="text-brand-600 dark:text-brand-400 font-semibold text-base mt-0.5">APS Industries <span class="text-slate-400 font-normal">• Palghar, Maharashtra</span></p>
+                                </div>
+                                <div class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 self-start">
+                                    Jan 2022 – Aug 2025
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-1"></i>
+                                    <span>Supervised department-level production lines and directed day-to-day manufacturing operations for industrial & medical clients.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-1"></i>
+                                    <span>Applied process engineering methodologies to optimize shop-floor workflow, eliminate bottlenecks, and maintain process discipline.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-1"></i>
+                                    <span>Supported inventory management, material flow, technical documentation, and shop-floor coordination to hit delivery schedules.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 3: Vinod Cookware -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+                        <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-brand-300 dark:hover:border-brand-700 transition-colors">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Quality Inspector</h3>
+                                    <p class="text-brand-600 dark:text-brand-400 font-semibold text-base mt-0.5">Vinod Cookware <span class="text-slate-400 font-normal">• Maharashtra, India</span></p>
+                                </div>
+                                <div class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 self-start">
+                                    Sep 2020 – Dec 2021
+                                </div>
+                            </div>
+                            <ul class="space-y-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-1"></i>
+                                    <span>Executed in-process and final quality inspections to verify strict adherence to product specifications and process standards.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 mt-1"></i>
+                                    <span>Identified non-conformities early and collaborated with production teams to implement root-cause corrective actions.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Industrial & Operational Projects Section -->
+        <section id="projects" class="py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Proven Execution</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Key Projects & Initiatives</h2>
+                    </div>
+
+                    <!-- Interactive Filter Tabs -->
+                    <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 self-start">
+                        <button onclick="filterProjects('all')" id="btn-all" class="project-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all">
+                            All Projects (5)
+                        </button>
+                        <button onclick="filterProjects('kokuyo')" id="btn-kokuyo" class="project-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                            Kokuyo Camlin
+                        </button>
+                        <button onclick="filterProjects('aps')" id="btn-aps" class="project-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                            APS Industries
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Kokuyo Project 1 (Featured Full-Width on Desktop) -->
+                    <div data-category="kokuyo" class="project-card md:col-span-2 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-white to-brand-50/40 dark:from-slate-900 dark:to-brand-950/20 border border-brand-200/80 dark:border-brand-800/60 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-600 text-white">Kokuyo Camlin Ltd.</span>
+                            <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                                <i data-lucide="zap" class="w-3.5 h-3.5"></i> +50% Output Expansion
+                            </span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">New KIT Activity Plant Stabilization & Scaling</h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+                            <div class="p-4 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+                                <div class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase mb-1">Phase 01 • Setup</div>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Relocated and commissioned all essential stocks, assets, equipment, and packaging machinery.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+                                <div class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase mb-1">Phase 02 • Workforce</div>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Onboarded and trained manpower across packaging, loading/unloading, supervision, housekeeping & security.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+                                <div class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase mb-1">Phase 03 • Efficiency</div>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Tracked monthly packing rates and boosted throughput applying "Economies of Scale" principles.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
+                                <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase mb-1">Phase 04 • Outcome</div>
+                                <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">Expanded monthly plant capacity from <strong>400,000 pcs/mo</strong> to <strong>600,000 pcs/mo</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kokuyo Project 2 -->
+                    <div data-category="kokuyo" class="project-card p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">Kokuyo Camlin Ltd.</span>
+                                <i data-lucide="recycle" class="w-5 h-5 text-emerald-500"></i>
+                            </div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-3">Project Cost Saving & Inventory Efficiency</h3>
+                            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-brand-600 font-bold">•</span>
+                                    <span>Maximized stock utilization and minimized material rejection using the <strong>Reduce, Reuse, and Recycle (3R)</strong> framework.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-brand-600 font-bold">•</span>
+                                    <span>Implemented <strong>ABC Inventory Analysis</strong> to categorize and track all stock tiers with zero misses or misplacement.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- APS Project 1 -->
+                    <div data-category="aps" class="project-card p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">APS Industries</span>
+                                <i data-lucide="box" class="w-5 h-5 text-indigo-500"></i>
+                            </div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-3">Thermofisher Scientific — Shelter Optimization</h3>
+                            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-600 font-bold">•</span>
+                                    <span>Value-engineered existing industrial shelter designs by eliminating over-engineering, directly lowering overall manufacturing cost.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-600 font-bold">•</span>
+                                    <span>Deployed a modular sandwich-panel prototype enabling faster field installation and rapid assembly.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- APS Project 2 -->
+                    <div data-category="aps" class="project-card p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">APS Industries</span>
+                                <i data-lucide="activity" class="w-5 h-5 text-rose-500"></i>
+                            </div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-3">Hospital Equipment R&D Development</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Partnered closely with the Hospital Equipment R&D team across mechanical design validation, prototyping, sheet-metal fabrication, and shop-floor execution for medical infrastructure units.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- APS Project 3 -->
+                    <div data-category="aps" class="project-card p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">APS Industries</span>
+                                <i data-lucide="wrench" class="w-5 h-5 text-amber-500"></i>
+                            </div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-3">Mitsuchem Plast Ltd. — Procurement & Fabrication</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Engineered custom metal brackets and structural bedframes tailored to client tolerances while introducing strategic procurement cost-cutting initiatives.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Competencies & Skills Section -->
+        <section id="skills" class="py-16 sm:py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Domain Expertise</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Core Skills & Technical Stack</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Pillar 1 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center mb-4 shadow-md shadow-brand-600/20">
+                            <i data-lucide="warehouse" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-3">Inventory & Supply Chain</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Inventory Control</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Stock Tracking & Reconciliation</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Stock Audits & ABC Analysis</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Material Management</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Jobwork Management</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Job Charge Recalculation</span>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center mb-4 shadow-md shadow-indigo-600/20">
+                            <i data-lucide="factory" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-3">Plant & Production Operations</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Operations Management</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Kit Packaging Operations</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Plant Supervision</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Process Engineering</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Cross-Functional Coordination</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Cost Control</span>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-4 shadow-md shadow-emerald-600/20">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-3">ERP Systems & Quality Assurance</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800">SAP Materials Management (MM)</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800">SAP Production Planning (PP)</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Quality Control (QC)</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Quality Inspection</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Mechanical Modelling</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education, Certifications & Interests -->
+        <section id="education" class="py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    
+                    <!-- Education Column (7 cols) -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Academic Background</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Education</h2>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- MBA -->
+                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-l-brand-600 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                                <div class="flex flex-wrap justify-between items-start gap-2">
+                                    <div>
+                                        <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">Master of Business Administration (MBA)</h3>
+                                        <p class="text-sm font-medium text-brand-600 dark:text-brand-400">Operations Management & Data Science</p>
+                                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">NMIMS CDOE</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300">
+                                        Jan 2026 – Aug 2027 (Expected)
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- B.E. -->
+                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                                <div class="flex flex-wrap justify-between items-start gap-2">
+                                    <div>
+                                        <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">Bachelor of Engineering (B.E.) — Mechanical Engineering</h3>
+                                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">St. John College of Engineering and Management</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Aug 2017 – May 2020</span>
+                                        <span class="inline-block mt-1 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300">Grade: 62.53%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Diploma -->
+                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                                <div class="flex flex-wrap justify-between items-start gap-2">
+                                    <div>
+                                        <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">Diploma in Mechanical Engineering</h3>
+                                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Pravin Patil Polytechnic</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Aug 2014 – Apr 2017</span>
+                                        <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-900/30 text-xs font-bold text-emerald-700 dark:text-emerald-300">Grade: 81.71%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SSC -->
+                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                                <div class="flex flex-wrap justify-between items-start gap-2">
+                                    <div>
+                                        <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">Secondary School Certificate (SSC)</h3>
+                                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">National English High School</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Jun 2013 – Mar 2014</span>
+                                        <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-900/30 text-xs font-bold text-emerald-700 dark:text-emerald-300">Grade: 81.00%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certifications & Interests Column (5 cols) -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <!-- Certifications -->
+                        <div class="space-y-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Credentials</span>
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Certifications</h2>
+                            </div>
+
+                            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3.5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="award" class="w-4 h-4"></i>
+                                    </div>
+                                    <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">SAP Material Management (SAP MM)</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="award" class="w-4 h-4"></i>
+                                    </div>
+                                    <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">SAP Production Planning (SAP PP)</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="cpu" class="w-4 h-4"></i>
+                                    </div>
+                                    <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Mechanical Modelling Competition</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                                    </div>
+                                    <span class="text-sm font-medium text-slate-700 dark:text-slate-300">3rd National Level Technical Paper Presentation</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="compass" class="w-4 h-4"></i>
+                                    </div>
+                                    <span class="text-sm font-medium text-slate-700 dark:text-slate-300">RoboKart Quadcopter Workshop</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="sun" class="w-4 h-4"></i>
+                                    </div>
+                                    <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Mahasuryakumbh Technical Event</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Beyond Work / Hobbies -->
+                        <div class="space-y-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Personal Interests</span>
+                                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mt-1">Beyond Operations</h3>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-2.5">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-xs">
+                                    <i data-lucide="mic" class="w-3.5 h-3.5 text-brand-600"></i> Voice-over Artist
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-xs">
+                                    <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-500"></i> Sports
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-xs">
+                                    <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-indigo-500"></i> Games
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-xs">
+                                    <i data-lucide="music" class="w-3.5 h-3.5 text-rose-500"></i> Musical Instruments
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-xs">
+                                    <i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-500"></i> Book Reading
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Direct Links Section -->
+        <section id="contact" class="py-16 sm:py-20 bg-slate-900 text-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl bg-gradient-to-br from-slate-800/90 to-slate-900 border border-slate-700/80 p-8 sm:p-12 shadow-2xl">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-bold uppercase tracking-wider">
+                                Open to Leadership & Operations Opportunities
+                            </span>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+                                Let’s discuss Operations, Supply Chain & Plant Excellence.
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+                                Whether you are looking for expertise in SAP MM inventory governance, kit packaging scaling, or plant process engineering, feel free to reach out directly via phone, email, or LinkedIn.
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-5 space-y-3">
+                            <!-- Phone Card -->
+                            <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-950/60 border border-slate-800">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-brand-600/20 text-brand-400 flex items-center justify-center">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">Direct Phone</div>
+                                        <a href="tel:+917756891978" class="text-sm sm:text-base font-semibold text-white hover:text-brand-400 transition-colors">+91 77568 91978</a>
+                                    </div>
+                                </div>
+                                <button onclick="copyToClipboard('7756891978', 'Phone number copied!')" class="p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors" title="Copy Phone">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Email Card -->
+                            <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-950/60 border border-slate-800">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">Email Address</div>
+                                        <a href="mailto:rahulmpatil.er@gmail.com" class="text-sm sm:text-base font-semibold text-white hover:text-emerald-400 transition-colors break-all">rahulmpatil.er@gmail.com</a>
+                                    </div>
+                                </div>
+                                <button onclick="copyToClipboard('rahulmpatil.er@gmail.com', 'Email copied!')" class="p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors" title="Copy Email">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- LinkedIn Link Card -->
+                            <div class="pt-1">
+                                <a href="https://linkedin.com/in/rahul-m-patil-690197226" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 p-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm transition-all">
+                                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                    <span>Connect on LinkedIn</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-900 text-xs sm:text-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                © 2026 <span class="text-slate-200 font-semibold">Rahul M. Patil</span>. Palghar, Maharashtra, India.
+            </div>
+            <div class="flex items-center gap-4">
+                <span>Operations & Inventory Management Portfolio</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Dark Mode Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        // Check system preference or saved theme
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+        } else {
+            htmlElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            localStorage.setItem('theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Project Category Filtering
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.project-filter-btn');
+
+            // Update active button styling
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            const activeBtn = document.getElementById(`btn-${category}`);
+            activeBtn.classList.add('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+
+            // Show/Hide cards
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Clipboard Copy Utility with Toast Feedback
+        function copyToClipboard(text, message) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(message);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
